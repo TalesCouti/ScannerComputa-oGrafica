@@ -70,6 +70,13 @@ def bullet_list(items: list[str], x=64, top=388, width=830, size=19, gap=13) -> 
         top -= gap
 
 
+def code_lines(lines: list[str], x=76, top=310, size=17, line_gap=27) -> None:
+    pdf.setFillColor(INK)
+    pdf.setFont("Courier", size)
+    for index, line in enumerate(lines):
+        pdf.drawString(x, top - index * line_gap, line)
+
+
 # 1 — Cover
 begin("Scanner de documentos", "COMPUTAÇÃO GRÁFICA | PROJETO FINAL")
 paragraph("Visão computacional para localizar uma folha, corrigir a perspectiva e exportar uma cópia em PNG.",
@@ -122,6 +129,23 @@ bullet_list([
 ], top=394, size=18, gap=10)
 finish()
 
+# Technical detail — input and preprocessing
+begin("Entrada e pré-processamento no código")
+paragraph("Em app.py, o upload ou a câmera fornece bytes. scanner.py decodifica a imagem em BGR e prepara uma versão menor para detectar bordas.",
+          55, 394, 850, 18)
+code_lines([
+    "raw = np.frombuffer(data, dtype=np.uint8)",
+    "image = cv2.imdecode(raw, cv2.IMREAD_COLOR)",
+    "scale = min(1.0, max_side / max(height, width))",
+    "gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)",
+    "blurred = cv2.GaussianBlur(gray, (5, 5), 0)",
+    "edges = cv2.Canny(blurred, edge_low,",
+    "                  min(255, edge_low * 3))",
+])
+paragraph("O fechamento morfológico conecta trechos de borda antes da busca de contornos.",
+          76, 105, 815, 17, color=GREEN, bold=True)
+finish()
+
 # 6 — Method and failure handling
 begin("Detecção e estratégia complementar")
 bullet_list([
@@ -134,6 +158,23 @@ paragraph("VLM não foi usado: a detecção depende inteiramente da pipeline de 
           64, 140, 830, 17, color=GREEN, bold=True)
 finish()
 
+# Technical detail — contours and fallback
+begin("Seleção do documento no código")
+paragraph("O método ordena contornos por área, aproxima cada um por polígonos e aceita um quadrilátero convexo acima da área mínima.",
+          55, 394, 850, 18)
+code_lines([
+    "contours, _ = cv2.findContours(",
+    "    edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)",
+    "perimeter = cv2.arcLength(contour, True)",
+    "polygon = cv2.approxPolyDP(",
+    "    contour, fraction * perimeter, True)",
+    "if len(polygon) == 4 and cv2.isContourConvex(polygon):",
+    "    selected = order_corners(polygon)",
+], top=310, size=15, line_gap=26)
+paragraph("Se não houver contorno fechado, HSV testa saturação máxima 15, 20 e 30; depois aplica fechamento e abertura morfológica.",
+          76, 112, 810, 16, color=GREEN, bold=True)
+finish()
+
 # 7 — Graphics
 begin("Representação gráfica e coordenadas")
 bullet_list([
@@ -143,6 +184,23 @@ bullet_list([
     "Máscara verde translúcida, contorno e pontos numerados são compostos sobre a foto.",
     "A interface compara tons de cinza, bordas ou máscara e resultado final.",
 ], top=394, size=18, gap=10)
+finish()
+
+# Technical detail — geometry and output
+begin("Correção de perspectiva no código")
+paragraph("A detecção ocorre na imagem reduzida. Os vértices retornam às coordenadas originais antes da transformação.",
+          55, 394, 850, 18)
+code_lines([
+    "corners = selected / scale",
+    "target = np.float32([[0, 0], [W-1, 0],",
+    "                     [W-1, H-1], [0, H-1]])",
+    "transform = cv2.getPerspectiveTransform(",
+    "    corners.astype(np.float32), target)",
+    "scanned = cv2.warpPerspective(image, transform, (W, H))",
+    "png = cv2.imencode('.png', scanned)[1].tobytes()",
+], top=310, size=16, line_gap=27)
+paragraph("Trechos resumidos; W e H representam a largura e a altura calculadas para a saída.",
+          76, 105, 815, 16, color=GREEN, bold=True)
 finish()
 
 # 8 — UI
