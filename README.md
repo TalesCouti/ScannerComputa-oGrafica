@@ -17,9 +17,11 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-No navegador, selecione uma imagem ou permita o uso da câmera, ajuste os controles e clique em **Analisar imagem**. O projeto pode ser demonstrado offline com `examples/entrada_real.png` ou `examples/entrada_sintetica.png`. Caso a câmera não esteja disponível, use o upload. O PDF em `presentation/` serve de apoio à apresentação.
+No navegador, selecione uma imagem ou permita o uso da câmera, ajuste os controles e clique em **Analisar imagem**. O projeto pode ser demonstrado offline com `examples/entrada_real.png` ou `examples/entrada_sintetica.png`. Caso a câmera não esteja disponível, use o upload. A apresentação principal é [`presentation/scanner_documentos.pptx`](presentation/scanner_documentos.pptx); o PDF na mesma pasta serve como cópia de consulta.
 
 Para reconstruir a apresentação, instale `python -m pip install -r requirements-presentation.txt` e execute `python scripts/build_presentation.py` após gerar os exemplos e resultados. Esse pacote é necessário apenas para criar o PDF; a aplicação usa somente `requirements.txt`.
+
+O arquivo PPTX pode ser aberto e editado diretamente no PowerPoint. O script `scripts/build_pptx.mjs` registra sua geração e usa `@oai/artifact-tool` do ambiente Codex; essa dependência não é necessária para executar o scanner nem para abrir o PPTX pronto.
 
 Dependências principais declaradas em `requirements.txt`: Streamlit 1.50–1.x, OpenCV 4.10–5.x e NumPy 2.x. Ambiente verificado neste projeto: **Python 3.14.6, Streamlit 1.67.0, OpenCV headless 5.1.0.95 e NumPy 2.5.5**. Para registrar as versões exatas em outro computador, execute `python -m pip freeze` no ambiente instalado. Não há necessidade de instalar um modelo ou baixar pesos.
 
@@ -45,7 +47,8 @@ Dependências principais declaradas em `requirements.txt`: Streamlit 1.50–1.x,
 | `scripts/evaluate.py` | Geração de cenas sintéticas e avaliação reproduzível |
 | `examples/` | Entrada, saída, referência de cantos e exemplo de falha, todos gerados pelo projeto |
 | `results/` | Métricas por cena e análise dos testes |
-| `presentation/` | Apresentação final em PDF |
+| `presentation/` | Apresentação editável em PPTX e cópia em PDF |
+| `scripts/build_pptx.mjs` | Fonte de geração da versão PowerPoint com textos editáveis |
 | `requirements.txt` | Dependências da aplicação |
 | `requirements-presentation.txt` | Dependência para reconstruir a apresentação |
 
@@ -89,7 +92,7 @@ Integrantes informados pela equipe: Tales Coutinho Carlos, João Paulo Santos Bo
 
 ## Fontes e créditos
 
-- Código da aplicação, cenas sintéticas e apresentação: produção original deste projeto. Foto real e captura de tela: fornecidas pelo usuário, com autorização explícita para publicação. Nenhum código externo foi copiado ou adaptado. O PDF foi gerado com [ReportLab](https://www.reportlab.com/documentation/).
+- Código da aplicação, cenas sintéticas e apresentação: produção original deste projeto. Foto real e captura de tela: fornecidas pelo usuário, com autorização explícita para publicação. Nenhum código externo foi copiado ou adaptado. O PDF foi gerado com [ReportLab](https://www.reportlab.com/documentation/); o PPTX foi gerado com a ferramenta de apresentações do ambiente Codex.
 - [OpenCV: contornos](https://docs.opencv.org/4.x/d4/d73/tutorial_py_contours_begin.html), [transformação de perspectiva](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) e [operações morfológicas](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html): documentação das técnicas utilizadas.
 - [Streamlit: upload](https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader) e [entrada de câmera](https://docs.streamlit.io/develop/api-reference/widgets/st.camera_input): documentação da interface.
 - [NumPy](https://numpy.org/doc/stable/) para operações numéricas. As bibliotecas e versões de execução estão em `requirements.txt` e na seção de instalação.
