@@ -1,0 +1,89 @@
+{
+  "method": "10 synthetic scenes, fixed seeds 2026-2035; local CPU",
+  "summary": {
+    "sample_size": 10,
+    "detected": 8,
+    "detection_rate": 0.8,
+    "mean_iou_detected": 1.0,
+    "mean_corner_error_pct_diagonal_detected": 0.0,
+    "mean_latency_ms": 12.04
+  },
+  "cases": [
+    {
+      "case": 1,
+      "category": "clara",
+      "detected": true,
+      "latency_ms": 24.1,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 2,
+      "category": "clara",
+      "detected": true,
+      "latency_ms": 8.88,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 3,
+      "category": "clara",
+      "detected": true,
+      "latency_ms": 9.82,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 4,
+      "category": "clara",
+      "detected": true,
+      "latency_ms": 8.99,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 5,
+      "category": "clara",
+      "detected": true,
+      "latency_ms": 9.76,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 6,
+      "category": "sombra",
+      "detected": true,
+      "latency_ms": 9.49,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 7,
+      "category": "sombra",
+      "detected": true,
+      "latency_ms": 8.88,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 8,
+      "category": "sombra",
+      "detected": true,
+      "latency_ms": 9.72,
+      "iou": 1.0,
+      "corner_error_pct_diagonal": 0.0
+    },
+    {
+      "case": 9,
+      "category": "baixo_contraste",
+      "detected": false,
+      "latency_ms": 16.24
+    },
+    {
+      "case": 10,
+      "category": "baixo_contraste",
+      "detected": false,
+      "latency_ms": 14.55
+    }
+  ]
+}
