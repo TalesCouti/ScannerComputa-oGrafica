@@ -82,7 +82,7 @@ A detecção pode falhar quando a folha tem pouco contraste com o fundo, as bord
 
 O primeiro detector usava apenas bordas Canny e falhou em uma foto real de folha com cantos curvos e sombra. O segundo estágio HSV foi acrescentado e a mesma foto passou a produzir uma saída retificada. Essa foto foi fornecida para depuração e **não é publicada no repositório**.
 
-Integrantes informados pela equipe: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes, Rafael Franklin e Gabriel Souto. A divisão de atividades ainda será definida pela equipe. Os commits atuais são atribuídos a Tales Coutinho Carlos; os demais integrantes devem registrar suas próprias contribuições em commits identificáveis antes da entrega final. Não atribuí trabalho a ninguém sem confirmação.
+Integrantes informados pela equipe: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho. A divisão de atividades ainda será definida pela equipe. Os commits atuais são atribuídos a Tales Coutinho Carlos; os demais integrantes devem registrar suas próprias contribuições em commits identificáveis antes da entrega final. Não atribuí trabalho a ninguém sem confirmação.
 
 ## Fontes e créditos
 

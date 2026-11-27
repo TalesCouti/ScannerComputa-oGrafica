@@ -75,7 +75,7 @@ begin("Scanner de documentos", "COMPUTAÇÃO GRÁFICA | PROJETO FINAL")
 paragraph("Visão computacional para localizar uma folha, corrigir a perspectiva e exportar uma cópia em PNG.",
           55, 372, 760, 24, 34)
 paragraph("Python · OpenCV · Streamlit", 55, 240, 720, 20, color=GREEN, bold=True)
-paragraph("Equipe: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes, Rafael Franklin e Gabriel Souto.",
+paragraph("Equipe: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho.",
           55, 172, 840, 15, 23, MUTED)
 finish()
 
@@ -184,7 +184,7 @@ begin("Demonstração e equipe")
 bullet_list([
     "Abra <b>streamlit run app.py</b> e envie <b>examples/entrada_sintetica.png</b>.",
     "Mostre o contorno, as etapas, o PNG e os controles; teste também a falha de baixo contraste.",
-    "Integrantes: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes, Rafael Franklin e Gabriel Souto.",
+    "Integrantes: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho.",
     "Divisão de tarefas entre integrantes: a definir pela equipe. O histórico atual registra os commits de Tales.",
 ], top=392, size=17, gap=12)
 finish()
