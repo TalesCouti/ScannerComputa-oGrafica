@@ -21,7 +21,7 @@ As duas cenas de baixo contraste (9 e 10) ficaram **sem detecção**. A IoU e o 
 
 ## Teste qualitativo com foto real
 
-Uma foto de folha sobre mesa fornecida pelo usuário falhou com a versão baseada apenas em Canny. Após incluir a máscara de baixa saturação em HSV, a mesma foto gerou uma folha retificada. Não há anotação manual dos quatro cantos dessa foto; portanto, não foi calculada IoU nem erro de canto para ela. A imagem não foi incluída no repositório público.
+Uma foto de folha sobre mesa fornecida pelo usuário falhou com a versão baseada apenas em Canny. Após incluir a máscara de baixa saturação em HSV, a mesma foto gerou uma folha retificada. Não há anotação manual dos quatro cantos dessa foto; portanto, não foi calculada IoU nem erro de canto para ela. O usuário autorizou a publicação da foto, da saída e da captura da interface em `examples/`.
 
 ## Limitações observadas e próximos testes
 

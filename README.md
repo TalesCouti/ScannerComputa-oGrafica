@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-No navegador, selecione uma imagem ou permita o uso da câmera, ajuste os controles e clique em **Analisar imagem**. O projeto pode ser demonstrado offline com `examples/entrada_sintetica.png`. Caso a câmera não esteja disponível, use o upload. O PDF em `presentation/` serve de apoio à apresentação.
+No navegador, selecione uma imagem ou permita o uso da câmera, ajuste os controles e clique em **Analisar imagem**. O projeto pode ser demonstrado offline com `examples/entrada_real.png` ou `examples/entrada_sintetica.png`. Caso a câmera não esteja disponível, use o upload. O PDF em `presentation/` serve de apoio à apresentação.
 
 Para reconstruir a apresentação, instale `python -m pip install -r requirements-presentation.txt` e execute `python scripts/build_presentation.py` após gerar os exemplos e resultados. Esse pacote é necessário apenas para criar o PDF; a aplicação usa somente `requirements.txt`.
 
@@ -53,12 +53,15 @@ Todos os caminhos usados pelo código são relativos à pasta do projeto; a inte
 
 ## Exemplos e avaliação
 
-- Entrada: [`examples/entrada_sintetica.png`](examples/entrada_sintetica.png).
-- Saída retificada: [`examples/resultado_sintetico.png`](examples/resultado_sintetico.png).
+- Foto real de entrada: [`examples/entrada_real.png`](examples/entrada_real.png).
+- Saída da foto real: [`examples/resultado_real.png`](examples/resultado_real.png).
+- Captura da interface: [`examples/interface_real.png`](examples/interface_real.png).
+- Entrada sintética: [`examples/entrada_sintetica.png`](examples/entrada_sintetica.png).
+- Saída sintética retificada: [`examples/resultado_sintetico.png`](examples/resultado_sintetico.png).
 - Falha conhecida em baixo contraste: [`examples/falha_baixo_contraste.png`](examples/falha_baixo_contraste.png).
 - Pontos reais do exemplo: [`examples/referencia.json`](examples/referencia.json).
 
-As imagens acima são sintéticas, criadas pelo script do projeto; não contêm dados pessoais nem material de terceiros. Para refazer os testes:
+A foto real e a captura de tela foram fornecidas pelo usuário e autorizadas explicitamente para este repositório público. A saída real foi gerada pela aplicação a partir dessa foto. As demais imagens são sintéticas, criadas pelo script do projeto. Para refazer os testes:
 
 ```powershell
 python scripts/evaluate.py
@@ -80,13 +83,13 @@ A detecção pode falhar quando a folha tem pouco contraste com o fundo, as bord
 
 ## Evolução e contribuições
 
-O primeiro detector usava apenas bordas Canny e falhou em uma foto real de folha com cantos curvos e sombra. O segundo estágio HSV foi acrescentado e a mesma foto passou a produzir uma saída retificada. Essa foto foi fornecida para depuração e **não é publicada no repositório**.
+O primeiro detector usava apenas bordas Canny e falhou em uma foto real de folha com cantos curvos e sombra. O segundo estágio HSV foi acrescentado e a mesma foto passou a produzir uma saída retificada. A foto e a captura da interface foram posteriormente autorizadas pelo usuário para publicação neste repositório.
 
 Integrantes informados pela equipe: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho. A divisão de atividades ainda será definida pela equipe. Os commits atuais são atribuídos a Tales Coutinho Carlos; os demais integrantes devem registrar suas próprias contribuições em commits identificáveis antes da entrega final. Não atribuí trabalho a ninguém sem confirmação.
 
 ## Fontes e créditos
 
-- Código da aplicação, cenas sintéticas e apresentação: produção original deste projeto. Nenhum código externo foi copiado ou adaptado. O PDF foi gerado com [ReportLab](https://www.reportlab.com/documentation/).
+- Código da aplicação, cenas sintéticas e apresentação: produção original deste projeto. Foto real e captura de tela: fornecidas pelo usuário, com autorização explícita para publicação. Nenhum código externo foi copiado ou adaptado. O PDF foi gerado com [ReportLab](https://www.reportlab.com/documentation/).
 - [OpenCV: contornos](https://docs.opencv.org/4.x/d4/d73/tutorial_py_contours_begin.html), [transformação de perspectiva](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) e [operações morfológicas](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html): documentação das técnicas utilizadas.
 - [Streamlit: upload](https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader) e [entrada de câmera](https://docs.streamlit.io/develop/api-reference/widgets/st.camera_input): documentação da interface.
 - [NumPy](https://numpy.org/doc/stable/) para operações numéricas. As bibliotecas e versões de execução estão em `requirements.txt` e na seção de instalação.

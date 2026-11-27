@@ -85,11 +85,21 @@ paragraph("Uma foto de folha pode incluir mesa, inclinação e sombras. O objeti
           55, 395, 850, 18)
 image_fit(ROOT / "examples" / "entrada_sintetica.png", 55, 110, 395, 225)
 image_fit(ROOT / "examples" / "resultado_sintetico.png", 510, 110, 395, 225)
-paragraph("ENTRADA · foto ou upload", 55, 100, 390, 13, color=GREEN, bold=True)
-paragraph("SAÍDA · PNG corrigido", 510, 100, 390, 13, color=GREEN, bold=True)
+paragraph("ENTRADA SINTÉTICA", 55, 100, 390, 13, color=GREEN, bold=True)
+paragraph("SAÍDA SINTÉTICA", 510, 100, 390, 13, color=GREEN, bold=True)
 finish()
 
-# 3 — Architecture
+# 3 — Real photo, authorized by the user for the public repository
+begin("Foto real: antes e depois")
+paragraph("A foto enviada para depuração foi autorizada para esta apresentação e para o repositório público.",
+          55, 394, 850, 18)
+image_fit(ROOT / "examples" / "entrada_real.png", 55, 104, 395, 252)
+image_fit(ROOT / "examples" / "resultado_real.png", 510, 104, 395, 252)
+paragraph("FOTO ORIGINAL", 55, 93, 390, 13, color=GREEN, bold=True)
+paragraph("FOLHA RETIFICADA", 510, 93, 390, 13, color=GREEN, bold=True)
+finish()
+
+# 4 — Architecture
 begin("Arquitetura da aplicação")
 bullet_list([
     "<b>app.py</b> recebe a imagem, expõe os parâmetros e mostra os resultados.",
@@ -101,7 +111,7 @@ paragraph("Entrada  →  validação  →  pré-processamento  →  contorno  �
           64, 138, 820, 17, color=GREEN, bold=True)
 finish()
 
-# 4 — Pipeline and preprocessing
+# 5 — Pipeline and preprocessing
 begin("Pipeline de visão computacional")
 bullet_list([
     "<b>1. Aquisição e validação:</b> JPG, PNG, WebP ou câmera; limite de 20 MB e 24 MP.",
@@ -112,7 +122,7 @@ bullet_list([
 ], top=394, size=18, gap=10)
 finish()
 
-# 5 — Method and failure handling
+# 6 — Method and failure handling
 begin("Detecção e estratégia complementar")
 bullet_list([
     "Canny destaca transições de intensidade; contornos são aproximados por polígonos.",
@@ -124,7 +134,7 @@ paragraph("VLM não foi usado: a detecção depende inteiramente da pipeline de 
           64, 140, 830, 17, color=GREEN, bold=True)
 finish()
 
-# 6 — Graphics
+# 7 — Graphics
 begin("Representação gráfica e coordenadas")
 bullet_list([
     "A imagem é redimensionada sem alterar sua proporção; os pontos voltam à original por <b>p_original = p_reduzido / escala</b>.",
@@ -135,7 +145,7 @@ bullet_list([
 ], top=394, size=18, gap=10)
 finish()
 
-# 7 — UI
+# 8 — UI
 begin("Interface e parâmetros")
 bullet_list([
     "Fonte: arquivo do computador ou foto da câmera do navegador.",
@@ -146,7 +156,14 @@ bullet_list([
 ], top=390, size=19, gap=10)
 finish()
 
-# 8 — Metrics
+# 9 — Actual interface screenshot
+begin("Interface em execução")
+paragraph("A captura enviada mostra tons de cinza, máscara por cor e o contorno sobreposto à foto real.",
+          55, 395, 850, 18)
+image_fit(ROOT / "examples" / "interface_real.png", 55, 82, 850, 278)
+finish()
+
+# 10 — Metrics
 begin("Métricas e protocolo de avaliação")
 bullet_list([
     "<b>Taxa de detecção:</b> cenas com folha encontrada / total de cenas.",
@@ -158,7 +175,7 @@ paragraph("Conjunto fixo: 10 cenas sintéticas (5 claras, 3 com sombra, 2 de bai
           64, 130, 830, 17, color=GREEN, bold=True)
 finish()
 
-# 9 — Results
+# 11 — Results
 begin("Resultados e caso de falha")
 summary = DATA["summary"]
 paragraph(f"{summary['detected']}/{summary['sample_size']} cenas detectadas  |  IoU média: {summary['mean_iou_detected']:.3f}  |  Tempo médio: {summary['mean_latency_ms']:.2f} ms",
@@ -168,31 +185,31 @@ paragraph("As cenas 9 e 10 não foram detectadas: papel e fundo cinza têm pouco
           505, 348, 385, 18, 27)
 finish()
 
-# 10 — Evolution
+# 12 — Evolution
 begin("Evolução e limites")
 bullet_list([
     "Versão inicial: apenas Canny; falhou em uma foto real com folha curva e sombra.",
     "Revisão: máscara HSV de baixa saturação; a mesma foto passou a produzir saída.",
-    "A foto de depuração não foi publicada por conter um documento pessoal.",
+    "A foto e a captura da interface foram publicadas com autorização do usuário.",
     "Limites atuais: baixo contraste, reflexos, bordas encobertas e retângulos concorrentes.",
     "Próxima avaliação: fotos reais autorizadas com cantos anotados manualmente.",
 ], top=390, size=18, gap=10)
 finish()
 
-# 11 — Demonstration and contributions
+# 13 — Demonstration and contributions
 begin("Demonstração e equipe")
 bullet_list([
-    "Abra <b>streamlit run app.py</b> e envie <b>examples/entrada_sintetica.png</b>.",
+    "Abra <b>streamlit run app.py</b> e envie <b>examples/entrada_real.png</b>.",
     "Mostre o contorno, as etapas, o PNG e os controles; teste também a falha de baixo contraste.",
     "Integrantes: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho.",
     "Divisão de tarefas entre integrantes: a definir pela equipe. O histórico atual registra os commits de Tales.",
 ], top=392, size=17, gap=12)
 finish()
 
-# 12 — Sources
+# 14 — Sources
 begin("Fontes e créditos")
 bullet_list([
-    "Código, cenas de teste e apresentação: produção original deste projeto.",
+    "Código, cenas sintéticas e apresentação: produção original; foto e captura: usuário, com autorização pública.",
     "OpenCV: docs.opencv.org/4.x — contornos, morfologia e transformação de perspectiva.",
     "Streamlit: docs.streamlit.io — upload, câmera e interface.",
     "NumPy: numpy.org/doc/stable — operações numéricas.",
