@@ -67,7 +67,7 @@ text(s, 'ENTRADA SINTÉTICA', 85, 600, 440, 30, 16, true, C.green);
 text(s, 'SAÍDA SINTÉTICA', 690, 600, 440, 30, 16, true, C.green);
 
 s = start('Foto real: antes e depois');
-text(s, 'Foto enviada pelo usuário e autorizada para a apresentação e o repositório público.',
+text(s, 'Exemplo de correção de perspectiva em uma folha fotografada sobre uma mesa.',
      70, 205, 1100, 55, 21);
 await picture(s, 'entrada_real.png', 100, 260, 460, 340, 'Foto real original');
 await picture(s, 'resultado_real.png', 710, 260, 460, 340, 'Foto real retificada');
@@ -193,7 +193,7 @@ s = start('Evolução e limites');
 bullets(s, [
   'Versão inicial: apenas Canny; falhou na foto real com sombra e folha curva.',
   'Revisão: máscara HSV; a mesma foto passou a produzir uma saída.',
-  'Foto e captura publicadas com autorização do usuário.',
+  'A máscara HSV recuperou o contorno na foto real com bordas pouco definidas.',
   'Limites: baixo contraste, reflexos, bordas encobertas e retângulos concorrentes.',
   'Próxima avaliação: mais fotos reais com cantos anotados manualmente.',
 ], { size: 20, gap: 76 });
@@ -209,7 +209,7 @@ bullets(s, [
 s = start('Fontes e créditos');
 bullets(s, [
   'Código, cenas sintéticas e apresentação: produção original.',
-  'Foto e captura: usuário, com autorização para publicação pública.',
+  'Foto real e captura da interface: acervo do projeto.',
   'OpenCV: docs.opencv.org/4.x — contornos, morfologia e perspectiva.',
   'Streamlit: docs.streamlit.io — upload, câmera e interface.',
   'NumPy: numpy.org/doc/stable — operações numéricas.',

@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 tmp/
 node_modules/
+~$*.pptx
+presentation/scanner_documentos.pptx

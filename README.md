@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-No navegador, selecione uma imagem ou permita o uso da câmera, ajuste os controles e clique em **Analisar imagem**. O projeto pode ser demonstrado offline com `examples/entrada_real.png` ou `examples/entrada_sintetica.png`. Caso a câmera não esteja disponível, use o upload. A apresentação principal é [`presentation/scanner_documentos.pptx`](presentation/scanner_documentos.pptx); o PDF na mesma pasta serve como cópia de consulta.
+No navegador, selecione uma imagem ou permita o uso da câmera, ajuste os controles e clique em **Analisar imagem**. O projeto pode ser demonstrado offline com `examples/entrada_real.png` ou `examples/entrada_sintetica.png`. Caso a câmera não esteja disponível, use o upload. A apresentação principal é [`presentation/scanner_documentos_revisado.pptx`](presentation/scanner_documentos_revisado.pptx); o PDF na mesma pasta serve como cópia de consulta.
 
 Para reconstruir a apresentação, instale `python -m pip install -r requirements-presentation.txt` e execute `python scripts/build_presentation.py` após gerar os exemplos e resultados. Esse pacote é necessário apenas para criar o PDF; a aplicação usa somente `requirements.txt`.
 
@@ -45,7 +45,7 @@ Dependências principais declaradas em `requirements.txt`: Streamlit 1.50–1.x,
 | `app.py` | Interface Streamlit e tratamento de entradas/erros |
 | `scanner.py` | Pipeline de visão computacional e métricas |
 | `scripts/evaluate.py` | Geração de cenas sintéticas e avaliação reproduzível |
-| `examples/` | Entrada, saída, referência de cantos e exemplo de falha, todos gerados pelo projeto |
+| `examples/` | Fotos e cenas sintéticas de entrada, saída e comparação |
 | `results/` | Métricas por cena e análise dos testes |
 | `presentation/` | Apresentação editável em PPTX e cópia em PDF |
 | `scripts/build_pptx.mjs` | Fonte de geração da versão PowerPoint com textos editáveis |
@@ -64,7 +64,7 @@ Todos os caminhos usados pelo código são relativos à pasta do projeto; a inte
 - Falha conhecida em baixo contraste: [`examples/falha_baixo_contraste.png`](examples/falha_baixo_contraste.png).
 - Pontos reais do exemplo: [`examples/referencia.json`](examples/referencia.json).
 
-A foto real e a captura de tela foram fornecidas pelo usuário e autorizadas explicitamente para este repositório público. A saída real foi gerada pela aplicação a partir dessa foto. As demais imagens são sintéticas, criadas pelo script do projeto. Para refazer os testes:
+A saída real foi gerada pela aplicação a partir da foto de demonstração. As demais cenas foram geradas pelo script do projeto. Para refazer os testes:
 
 ```powershell
 python scripts/evaluate.py
@@ -86,13 +86,13 @@ A detecção pode falhar quando a folha tem pouco contraste com o fundo, as bord
 
 ## Evolução e contribuições
 
-O primeiro detector usava apenas bordas Canny e falhou em uma foto real de folha com cantos curvos e sombra. O segundo estágio HSV foi acrescentado e a mesma foto passou a produzir uma saída retificada. A foto e a captura da interface foram posteriormente autorizadas pelo usuário para publicação neste repositório.
+O primeiro detector usava apenas bordas Canny e falhou na foto real com cantos curvos e sombra. O segundo estágio HSV foi acrescentado e a mesma foto passou a produzir uma saída retificada.
 
-Integrantes informados pela equipe: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho. A divisão de atividades ainda será definida pela equipe. Os commits atuais são atribuídos a Tales Coutinho Carlos; os demais integrantes devem registrar suas próprias contribuições em commits identificáveis antes da entrega final. Não atribuí trabalho a ninguém sem confirmação.
+Integrantes: Tales Coutinho Carlos, João Paulo Santos Botelho, Pedro Henrique Barbosa de Sousa, Luiz Fernando Mendes Nobre, Rafael Franklin Gomes Cruz e Gabriel Souto Carvalho. A divisão de atividades permanece a definir. O histórico Git registra a implementação atual em commits atribuídos a Tales Coutinho Carlos; as contribuições individuais dos demais integrantes ainda precisam ser registradas.
 
 ## Fontes e créditos
 
-- Código da aplicação, cenas sintéticas e apresentação: produção original deste projeto. Foto real e captura de tela: fornecidas pelo usuário, com autorização explícita para publicação. Nenhum código externo foi copiado ou adaptado. O PDF foi gerado com [ReportLab](https://www.reportlab.com/documentation/); o PPTX foi gerado com a ferramenta de apresentações do ambiente Codex.
+- Código da aplicação, cenas sintéticas e apresentação: produção original deste projeto. Foto real e captura da interface: acervo do projeto. Nenhum código externo foi copiado ou adaptado. O PDF foi gerado com [ReportLab](https://www.reportlab.com/documentation/); o PPTX foi gerado com a ferramenta de apresentações do ambiente Codex.
 - [OpenCV: contornos](https://docs.opencv.org/4.x/d4/d73/tutorial_py_contours_begin.html), [transformação de perspectiva](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) e [operações morfológicas](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html): documentação das técnicas utilizadas.
 - [Streamlit: upload](https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader) e [entrada de câmera](https://docs.streamlit.io/develop/api-reference/widgets/st.camera_input): documentação da interface.
 - [NumPy](https://numpy.org/doc/stable/) para operações numéricas. As bibliotecas e versões de execução estão em `requirements.txt` e na seção de instalação.

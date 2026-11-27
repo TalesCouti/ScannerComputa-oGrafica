@@ -96,9 +96,9 @@ paragraph("ENTRADA SINTÉTICA", 55, 100, 390, 13, color=GREEN, bold=True)
 paragraph("SAÍDA SINTÉTICA", 510, 100, 390, 13, color=GREEN, bold=True)
 finish()
 
-# 3 — Real photo, authorized by the user for the public repository
+# 3 — Real photo
 begin("Foto real: antes e depois")
-paragraph("A foto enviada para depuração foi autorizada para esta apresentação e para o repositório público.",
+paragraph("Exemplo de correção de perspectiva em uma folha fotografada sobre uma mesa.",
           55, 394, 850, 18)
 image_fit(ROOT / "examples" / "entrada_real.png", 55, 104, 395, 252)
 image_fit(ROOT / "examples" / "resultado_real.png", 510, 104, 395, 252)
@@ -216,7 +216,7 @@ finish()
 
 # 9 — Actual interface screenshot
 begin("Interface em execução")
-paragraph("A captura enviada mostra tons de cinza, máscara por cor e o contorno sobreposto à foto real.",
+paragraph("A interface mostra tons de cinza, máscara por cor e o contorno sobreposto à foto real.",
           55, 395, 850, 18)
 image_fit(ROOT / "examples" / "interface_real.png", 55, 82, 850, 278)
 finish()
@@ -248,9 +248,9 @@ begin("Evolução e limites")
 bullet_list([
     "Versão inicial: apenas Canny; falhou em uma foto real com folha curva e sombra.",
     "Revisão: máscara HSV de baixa saturação; a mesma foto passou a produzir saída.",
-    "A foto e a captura da interface foram publicadas com autorização do usuário.",
+    "A máscara HSV recuperou o contorno na foto real, mesmo com bordas pouco definidas.",
     "Limites atuais: baixo contraste, reflexos, bordas encobertas e retângulos concorrentes.",
-    "Próxima avaliação: fotos reais autorizadas com cantos anotados manualmente.",
+    "Próxima avaliação: mais fotos reais com cantos anotados manualmente.",
 ], top=390, size=18, gap=10)
 finish()
 
@@ -267,7 +267,7 @@ finish()
 # 14 — Sources
 begin("Fontes e créditos")
 bullet_list([
-    "Código, cenas sintéticas e apresentação: produção original; foto e captura: usuário, com autorização pública.",
+    "Código, cenas sintéticas e apresentação: produção original; foto e captura: acervo do projeto.",
     "OpenCV: docs.opencv.org/4.x — contornos, morfologia e transformação de perspectiva.",
     "Streamlit: docs.streamlit.io — upload, câmera e interface.",
     "NumPy: numpy.org/doc/stable — operações numéricas.",
